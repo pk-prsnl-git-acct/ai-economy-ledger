@@ -172,3 +172,5 @@ activation PR `#53`. Production mode consumes only the private engine's exact
 published pointer and hash-bound artifacts; preview and CI remain embedded.
 Deployment and limited publication remain separately gated by secrets, canary,
 quality, smoke, monitoring, and rollback verification.
+
+The legacy/unavailable-presentation data-download fallback now reads lane counts from its pinned manifest instead of parsing the complete records files merely to count them. This preserves exact download links while bounding fallback work.

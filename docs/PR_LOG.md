@@ -366,3 +366,5 @@ Method 1.2 adds the paired panel, retains the narrow reviewed Alphabet transitio
 - Deployment impact: configuration and application code only while in review; no production secret value, publication decision, hosted migration, or live resource mutation is committed
 - Validation: 85 tests, strict TypeScript, migration check, data validation, OpenNext production build, generated-output secret scan, and local preview smoke for 14 pages and 10 API routes
 - Next: merge and verify PR `#30`, then deploy only after the private service, read token, promoted release, smoke, monitoring, and rollback gates are ready
+
+The legacy/unavailable-presentation data-download fallback now reads lane counts from its pinned manifest instead of parsing the complete records files merely to count them. This preserves exact download links while bounding fallback work.

@@ -206,3 +206,5 @@ Material decisions use stable identifiers and remain append-only. Reversals refe
 ## 2026-12-24 — Resolve rich presentation through the active immutable release
 
 Use the private analytics manifest as the trust root for presentation indexes on compatible future releases. Validate the release ID, release manifest, input hash, contract, payload digest and byte length before rendering. Keep bounded build-time packages for already-published Release 11 and the exact staged successor, indexed by their own immutable presentation digest. The public repository remains independently buildable. Production never uses the preview flag to select a release. Supported successor releases and rollback work through the same reader, while unsupported releases retain explicit fallback behavior and versioned downloads.
+
+The legacy/unavailable-presentation data-download fallback now reads lane counts from its pinned manifest instead of parsing the complete records files merely to count them. This preserves exact download links while bounding fallback work.

@@ -280,3 +280,5 @@ This document contains durable implementation context for future coding sessions
 - Production uses a server-only Cloudflare service binding and distinct read token; the browser receives neither the token nor private operational payloads.
 - Missing or inconsistent release, quality, analytics, artifact, rights, sample, visibility, or lane proof fails closed without substituting embedded fixtures.
 - Preview and CI explicitly use embedded mode and require no live endpoint or production credential.
+
+The legacy/unavailable-presentation data-download fallback now reads lane counts from its pinned manifest instead of parsing the complete records files merely to count them. This preserves exact download links while bounding fallback work.
