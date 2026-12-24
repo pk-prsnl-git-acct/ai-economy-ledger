@@ -39,3 +39,5 @@ PR #78 merged as `8ad29bbc35282b111e7a86c1a174aa0c9deaab58` and deployed public 
 The wider 23-route mobile audit found two data-page defects corrected in PR #79: wrapping the API example and keyboard focus on the coverage matrix. Its three insight CSV links now carry release identity. Recheck these fixes in the built preview and live after the normal CI/merge/deployment gates. Preserve the security-patched prior Worker for rollback.
 
 The legacy/unavailable-presentation data-download fallback now reads lane counts from its pinned manifest instead of parsing the complete records files merely to count them. This preserves exact download links while bounding fallback work.
+
+The public methodology now explains paired panels, constant-panel trends, TTM formulas and primary-role company-wide grouping. Its earlier blanket claim that no comparisons or layer totals are calculated is superseded; AI-only market sizing and inferred allocations remain unsupported.
