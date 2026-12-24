@@ -21,7 +21,7 @@ export const dynamic = "force-dynamic";
 export default async function MarketPage({ searchParams }: { searchParams: Promise<{ view?: string | string[] }> }) {
   const product = await getProductResetAnalyticsIfActive();
   if (product) {
-    const insights = await getActiveInsights();
+    const insights = await getActiveInsights(product.release?.releaseId);
     const view = (await searchParams).view;
     return <AppShell variant="product"><ProductTrends analytics={product} cycle={insights ? await readLatestCycle(insights) : null} view={typeof view === "string" ? view : undefined} /></AppShell>;
   }

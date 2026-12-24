@@ -21,7 +21,7 @@ export const dynamic = "force-dynamic";
 export default async function HomePage() {
   const product = await getProductResetAnalyticsIfActive();
   if (product) {
-    const insights = await getActiveInsights();
+    const insights = await getActiveInsights(product.release?.releaseId);
     const cycle = insights ? await readLatestCycle(insights) : null;
     const change = insights ? await readReleaseChange(insights) : null;
     const dataset = {
@@ -30,7 +30,7 @@ export default async function HomePage() {
       version: product.release?.releaseId, dateModified: product.release?.effectiveAt, isAccessibleForFree: true,
       distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: "https://aieconomyledger.com/api/data/observations?format=csv" }, { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: "https://aieconomyledger.com/api/data/observations?format=json" }]
     };
-    return <AppShell variant="product">{cycle ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dataset).replaceAll("<", "\\u003c") }} /> : null}<ProductOverview analytics={product} cycle={cycle} change={change} disclosures={await getCapexDisclosures()} /></AppShell>;
+    return <AppShell variant="product">{cycle ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dataset).replaceAll("<", "\\u003c") }} /> : null}<ProductOverview analytics={product} cycle={cycle} change={change} disclosures={await getCapexDisclosures(product.release?.releaseId)} /></AppShell>;
   }
   const tranche4 = await getTranche4ProductionModelIfActive();
   if (tranche4) return <AppShell><CandidatePreviewHome model={tranche4.model} mode="production" /></AppShell>;

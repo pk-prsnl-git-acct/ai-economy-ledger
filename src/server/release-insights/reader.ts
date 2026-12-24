@@ -59,9 +59,10 @@ async function assetBytes(path: string) {
 }
 
 // Returns null when the active release has no matching insights, so pages never show another release's analysis.
-export async function getActiveInsights(): Promise<ActiveInsights | null> {
+// Pass the release the page already read: if a new release went live in between, the page omits insights instead of mixing two.
+export async function getActiveInsights(pageReleaseId?: string): Promise<ActiveInsights | null> {
   const active = await getActivePresentation();
-  if (!active) return null;
+  if (!active || (pageReleaseId && active.index.binding.releaseId !== pageReleaseId)) return null;
   const { releaseId, releaseManifestHash, observationCount, entityCount } = active.index.binding;
   const entry = (insightsCatalog.releases as Array<Omit<ActiveInsights, "effectiveAt">>).find((item) => item.binding.releaseId === releaseId && item.binding.releaseManifestHash === releaseManifestHash);
   if (!entry || entry.binding.contractVersion !== "release-insights@1.0.0" || entry.binding.observationCount !== observationCount || entry.binding.entityCount !== entityCount) return null;
@@ -92,9 +93,9 @@ export const readExplorer = (active: ActiveInsights) => readInsight<ExplorerArti
 export const readGrowth = async (active: ActiveInsights) => (await readInsight<{ companies: CompanyGrowth[] }>(active, "insights-growth.json")).companies;
 
 // Published packages are fully human reviewed. Drafts load only from a local file, and never in production.
-export async function getCapexDisclosures(): Promise<DisclosurePackage | null> {
+export async function getCapexDisclosures(pageReleaseId?: string): Promise<DisclosurePackage | null> {
   const active = await getActivePresentation();
-  if (!active) return null;
+  if (!active || (pageReleaseId && active.index.binding.releaseId !== pageReleaseId)) return null;
   const matches = (binding: { releaseId: string; releaseManifestHash: string }) => binding.releaseId === active.index.binding.releaseId && binding.releaseManifestHash === active.index.binding.releaseManifestHash;
   const entry = (disclosureCatalog.releases as Array<{ binding: { releaseId: string; releaseManifestHash: string }; sha256: string; byteLength: number }>).find((item) => matches(item.binding));
   if (entry && /^[a-f0-9]{64}$/.test(entry.sha256)) {

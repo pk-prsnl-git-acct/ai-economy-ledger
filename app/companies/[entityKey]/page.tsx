@@ -36,10 +36,11 @@ export default async function CompanyDetailPage({ params, searchParams }: Props)
     if (entityKey !== canonicalKey.split(":").at(-1)) redirect(companyHref(canonicalKey) as Route);
     const tranche4 = await getTranche4ProductionModelIfActive({ company: canonicalKey });
     if (!tranche4) notFound();
-    const insights = await getActiveInsights();
+    if (product.release && tranche4.releaseId !== product.release.releaseId) throw new Error("The release changed while this page was loading");
+    const insights = await getActiveInsights(product.release?.releaseId);
     const cycle = insights ? await readLatestCycle(insights) : null;
     const growth = insights ? await readGrowth(insights) : null;
-    return <AppShell variant="product"><ProductCompanyDetail analytics={product} companyModel={tranche4.model} entityKey={canonicalKey} cycle={cycle} growth={growth} disclosures={await getCapexDisclosures()} period={typeof period === "string" ? period : undefined} /></AppShell>;
+    return <AppShell variant="product"><ProductCompanyDetail analytics={product} companyModel={tranche4.model} entityKey={canonicalKey} cycle={cycle} growth={growth} disclosures={await getCapexDisclosures(product.release?.releaseId)} period={typeof period === "string" ? period : undefined} /></AppShell>;
   }
   // The embedded fallback release keeps its original company keys, including Alphabet.
   const decodedEntityKey = decodeURIComponent(entityKey);

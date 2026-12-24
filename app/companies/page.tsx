@@ -19,7 +19,7 @@ export const dynamic = "force-dynamic";
 export default async function CompaniesPage() {
   const product = await getProductResetAnalyticsIfActive();
   if (product) {
-    const insights = await getActiveInsights();
+    const insights = await getActiveInsights(product.release?.releaseId);
     return <AppShell variant="product"><ProductCompanies analytics={product} growth={insights ? await readGrowth(insights) : null} /></AppShell>;
   }
   const tranche4 = await getTranche4ProductionModelIfActive();

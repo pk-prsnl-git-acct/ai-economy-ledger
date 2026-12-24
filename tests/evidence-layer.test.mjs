@@ -105,3 +105,11 @@ test("bars start at zero and missing values are not drawn as amounts", () => {
   assert.match(ui, /No comparable figure/);
   assert.match(ui, /No quantified AI share in this release/);
 });
+
+test("pages ask for insights from the release they already read", () => {
+  for (const page of ["app/page.tsx", "app/market/page.tsx", "app/companies/page.tsx", "app/companies/[entityKey]/page.tsx"]) {
+    const source = readFileSync(page, "utf8");
+    assert.match(source, /getActiveInsights\(product\.release\?\.releaseId\)/);
+    assert.doesNotMatch(source, /getActiveInsights\(\)|getCapexDisclosures\(\)/);
+  }
+});
