@@ -29,7 +29,7 @@ export default async function HomePage() {
       "@context": "https://schema.org", "@type": "Dataset", name: "AI Economy Ledger", url: "https://aieconomyledger.com",
       description: "Company-wide revenue, capital spending and R&D for public companies in the AI economy, from official filings. Amounts are not AI-only spending.",
       version: product.release?.releaseId, dateModified: product.release?.effectiveAt, isAccessibleForFree: true,
-      distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: "https://aieconomyledger.com/api/data/observations?format=csv" }, { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: "https://aieconomyledger.com/api/data/observations?format=json" }]
+      distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: "https://aieconomyledger.com/api/data/observations?format=csv&releaseId=" + encodeURIComponent(product.release?.releaseId ?? "") }, { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: "https://aieconomyledger.com/api/data/observations?format=json&releaseId=" + encodeURIComponent(product.release?.releaseId ?? "") }]
     };
     return <AppShell variant="product">{cycle ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dataset).replaceAll("<", "\\u003c") }} /> : null}<ProductOverview analytics={product} cycle={cycle} change={change} disclosures={await getCapexDisclosures(product.release?.releaseId)} /></AppShell>;
   }

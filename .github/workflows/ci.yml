@@ -38,6 +38,9 @@ jobs:
       - name: Verify repository
         run: pnpm verify
 
+      - name: Audit dependency security
+        run: pnpm audit --audit-level=high
+
       - name: Build for Cloudflare Workers
         run: pnpm build:cloudflare
 
