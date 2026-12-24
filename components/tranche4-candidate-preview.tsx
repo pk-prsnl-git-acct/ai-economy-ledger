@@ -182,7 +182,7 @@ function sortValues(values: ChartValue[]) {
   return [...values].sort((a, b) => (numeric(b.value) ?? 0) - (numeric(a.value) ?? 0));
 }
 
-function metricByEntityYear(values: ChartValue[], entityKey: string | undefined, metricKey: string, fiscalYear: string | null | undefined) {
+function metricByEntityYear(values: ChartValue[], entityKey: string | undefined, metricKey: string, fiscalYear: string | number | null | undefined) {
   return values.find((value) => value.entityKey === entityKey && value.metricKey === metricKey && value.fiscalYear === fiscalYear);
 }
 

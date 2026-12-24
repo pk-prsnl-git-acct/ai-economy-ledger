@@ -69,7 +69,7 @@ export async function getReleaseManifest(releaseId: string): Promise<ReleaseMani
   const transport = await getProductionReleaseTransport();
   if (!transport) return getEmbeddedManifest(normalizedReleaseId);
   const result = await transport.manifest();
-  if (result.index.releaseId !== normalizedReleaseId) throw new Error("Unknown production release");
+  if (result.index.releaseId !== normalizedReleaseId) return parse<ReleaseManifest>((await transport.historicalArtifact(normalizedReleaseId, "manifest.json")).bytes, "manifest.json");
   return result.manifest;
 }
 
@@ -77,9 +77,8 @@ export async function getReleaseRecords(releaseId: string, lane: "latest_source_
   const normalizedReleaseId = normalizeReleaseId(releaseId);
   const transport = await getProductionReleaseTransport();
   if (!transport) return getEmbeddedRecords(normalizedReleaseId, lane);
-  if ((await transport.index()).releaseId !== normalizedReleaseId) throw new Error("Unknown production release");
   const name = lane === "verified" ? "records-verified.json" : "records-latest-source-attributed.json";
-  const artifact = await transport.verifiedArtifact(name);
+  const artifact = (await transport.index()).releaseId !== normalizedReleaseId ? await transport.historicalArtifact(normalizedReleaseId, name) : await transport.verifiedArtifact(name);
   const result = parse<{ schemaVersion: string; releaseId: string; records: PublicRecord[] }>(artifact.bytes, name);
   if (result.releaseId !== normalizedReleaseId || result.records.some((record) => record.sampleData || !record.visibilityEligible || (lane === "verified" && !record.verifiedLaneEligible))) throw new Error("Unsafe production release membership");
   return result;
@@ -90,7 +89,7 @@ export async function getCoverage(releaseId?: string): Promise<CoverageReport> {
   const transport = await getProductionReleaseTransport();
   if (!transport) return getEmbeddedCoverage(normalizedReleaseId);
   const current = await transport.index();
-  if (normalizedReleaseId && current.releaseId !== normalizedReleaseId) throw new Error("Unknown production release");
+  if (normalizedReleaseId && current.releaseId !== normalizedReleaseId) return parse<CoverageReport>((await transport.historicalArtifact(normalizedReleaseId, "coverage.json")).bytes, "coverage.json");
   return parse((await transport.verifiedArtifact("coverage.json")).bytes, "coverage.json");
 }
 
@@ -99,7 +98,7 @@ export async function getSources(releaseId?: string) {
   const transport = await getProductionReleaseTransport();
   if (!transport) return getEmbeddedSources(normalizedReleaseId);
   const current = await transport.index();
-  if (normalizedReleaseId && current.releaseId !== normalizedReleaseId) throw new Error("Unknown production release");
+  if (normalizedReleaseId && current.releaseId !== normalizedReleaseId) return parse<{ schemaVersion: string; releaseId: string; sources: SourceManifestEntry[] }>((await transport.historicalArtifact(normalizedReleaseId, "sources.json")).bytes, "sources.json");
   return parse<{ schemaVersion: string; releaseId: string; sources: SourceManifestEntry[] }>((await transport.verifiedArtifact("sources.json")).bytes, "sources.json");
 }
 
@@ -108,16 +107,17 @@ export async function getRevisions(releaseId?: string) {
   const transport = await getProductionReleaseTransport();
   if (!transport) return getEmbeddedRevisions(normalizedReleaseId);
   const current = await transport.index();
-  if (normalizedReleaseId && current.releaseId !== normalizedReleaseId) throw new Error("Unknown production release");
+  if (normalizedReleaseId && current.releaseId !== normalizedReleaseId) return parse<{ releaseId: string; revisions: Array<Record<string, unknown>> }>((await transport.historicalArtifact(normalizedReleaseId, "revisions.json")).bytes, "revisions.json");
   return parse<{ releaseId: string; revisions: Array<Record<string, unknown>> }>((await transport.verifiedArtifact("revisions.json")).bytes, "revisions.json");
 }
 
-export async function getCorrections({ after, limit = 100 }: { after?: string | null; limit?: number } = {}) {
+export async function getCorrections({ after, limit = 100, releaseId }: { after?: string | null; limit?: number; releaseId?: string } = {}) {
   const transport = await getProductionReleaseTransport();
   if (!transport) return getEmbeddedCorrections({ after, limit });
   if (!Number.isInteger(limit) || limit < 1 || limit > 1000) throw new Error("Invalid correction limit");
   if (after && !/^\d{12}$/.test(after)) throw new Error("Invalid correction cursor");
-  const artifact = await transport.verifiedArtifact("corrections.json");
+  const normalized = releaseId ? normalizeReleaseId(releaseId) : null;
+  const artifact = normalized && (await transport.index()).releaseId !== normalized ? await transport.historicalArtifact(normalized, "corrections.json") : await transport.verifiedArtifact("corrections.json");
   const feed = parse<{ schemaVersion: string; releaseId: string; corrections: Array<{ feedCursor: string } & Record<string, unknown>> }>(artifact.bytes, "corrections.json");
   const corrections = feed.corrections.filter((entry) => !after || entry.feedCursor > after).slice(0, limit);
   return { ...feed, corrections, nextCursor: corrections.length === limit ? corrections.at(-1)?.feedCursor ?? null : null };

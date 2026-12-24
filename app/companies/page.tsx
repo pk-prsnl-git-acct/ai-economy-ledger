@@ -1,3 +1,4 @@
+import { PresentationUnavailable } from "@/components/presentation-unavailable";
 import type { Metadata } from "next";
 
 import { ReleaseUnavailablePanel } from "@/components/data-release";
@@ -5,7 +6,7 @@ import { AppShell, HeroSection } from "@/components/ledger";
 import { CompanyDirectory as Release1CompanyDirectory } from "@/components/production-ledger";
 import { CandidateDirectory } from "@/components/tranche4-candidate-preview";
 import { ProductCompanies } from "@/components/product-reset";
-import { isProductionReleaseUnavailable } from "@/src/server/data-releases/production-transport";
+import { getProductionReleaseTransport, isProductionReleaseUnavailable } from "@/src/server/data-releases/production-transport";
 import { currentReleaseId, getReleaseRecords } from "@/src/server/data-releases/runtime";
 import { getTranche4ProductionModelIfActive } from "@/src/server/tranche4/production-model";
 import { getProductResetAnalyticsIfActive } from "@/src/server/product-reset/analytics";
@@ -24,6 +25,8 @@ export default async function CompaniesPage() {
   }
   const tranche4 = await getTranche4ProductionModelIfActive();
   if (tranche4) return <AppShell><HeroSection route={route} /><CandidateDirectory model={tranche4.model} mode="production" /></AppShell>;
+
+  if (await getProductionReleaseTransport()) return <AppShell><PresentationUnavailable /></AppShell>;
 
   let releaseId;
   let records;

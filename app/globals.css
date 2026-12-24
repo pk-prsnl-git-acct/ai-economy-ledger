@@ -251,11 +251,11 @@ td .coverage-state + small { display: block; max-width: 280px; margin-top: 7px; 
   --pr-bg: #f3f1e9;
   --pr-paper: #fbfaf6;
   --pr-ink: #121411;
-  --pr-muted: #66695f;
+  --pr-muted: #4e5348;
   --pr-line: #d8d4c7;
   --pr-navy: #101827;
   --pr-blue: #bfe0ff;
-  --pr-blue-strong: #2f6fe4;
+  --pr-blue-strong: #1f56bd;
   --pr-lime: #d9ff5a;
   --pr-peach: #ffd7c5;
   --pr-lav: #ddd6ff;
@@ -268,7 +268,7 @@ td .coverage-state + small { display: block; max-width: 280px; margin-top: 7px; 
 .product-shell .nav-action { border-color: var(--pr-ink); background: var(--pr-ink); color: white; font-weight: 700; }
 .product-shell main { min-height: 70vh; }
 .product-shell .site-footer { width: min(1400px, calc(100% - 44px)); margin: 0 auto; padding: 26px 0 34px; border-color: var(--pr-line); color: var(--pr-muted); }
-.product-shell .site-footer a { color: var(--pr-ink); }
+.product-shell .site-footer a { color: var(--pr-ink); text-decoration: underline; text-underline-offset: 3px; }
 .product-shell a:focus-visible, .product-shell button:focus-visible, .product-shell [tabindex="0"]:focus-visible { outline: 3px solid var(--pr-blue-strong); outline-offset: 4px; }
 
 .pr-hero { position: relative; width: 100%; max-width: none; padding: clamp(82px, 10vw, 144px) max(22px, calc((100vw - 1280px) / 2)) 76px; overflow: hidden; text-align: center; background-color: #f7f8fa; background-image: linear-gradient(rgb(18 20 17 / 4.5%) 1px, transparent 1px), linear-gradient(90deg, rgb(18 20 17 / 4.5%) 1px, transparent 1px); background-size: 40px 40px; border-block: 1px solid var(--pr-line); }
@@ -334,7 +334,7 @@ td .coverage-state + small { display: block; max-width: 280px; margin-top: 7px; 
 @media (prefers-reduced-motion: reduce) { .pr-hero h1, .pr-hero .pr-lede, .pr-status { animation: none; } }
 @media (max-width: 960px) { .pr-snapshot { grid-template-columns: repeat(2, 1fr); }.pr-layer-metrics { grid-template-columns: repeat(2, 1fr); }.pr-layer-metrics div:nth-child(2) { border-right: 0; }.pr-role-grid, .pr-mini-trends { grid-template-columns: 1fr; }.pr-paths { grid-template-columns: 1fr 1fr; }.pr-paths > div { grid-column: 1 / -1; } }
 @media (max-width: 720px) {
-  .product-shell .top-nav { width: calc(100% - 28px); min-height: 62px; }.product-shell .brand > span:last-child { font-size: 12px; }.product-shell .mobile-nav { color: var(--pr-ink); }.product-shell .mobile-nav summary { color: var(--pr-ink); border-color: var(--pr-line); background: var(--pr-paper); }.product-shell .mobile-nav nav { border-color: var(--pr-line); background: var(--pr-paper); color: var(--pr-ink); }.product-shell .mobile-nav nav a { color: var(--pr-ink); }.product-shell .mobile-nav nav a:hover, .product-shell .mobile-nav nav a:focus-visible { background: #e5eaf4; color: var(--pr-blue); }
+  .product-shell .top-nav { width: calc(100% - 28px); min-height: 62px; }.product-shell .brand > span:last-child { font-size: 12px; }.product-shell .mobile-nav { color: var(--pr-ink); }.product-shell .mobile-nav summary { color: var(--pr-ink); border-color: var(--pr-line); background: var(--pr-paper); }.product-shell .mobile-nav nav { border-color: var(--pr-line); background: var(--pr-paper); color: var(--pr-ink); }.product-shell .mobile-nav nav a { color: var(--pr-ink); }.product-shell .mobile-nav nav a:hover, .product-shell .mobile-nav nav a:focus-visible { background: #e5eaf4; color: var(--pr-ink); }
   .pr-hero { padding: 70px 20px 58px; }.pr-hero h1 { font-size: clamp(3rem, 15vw, 4.7rem); }.pr-hero-actions { flex-direction: column; }.pr-status { grid-template-columns: 1fr; width: calc(100% - 28px); }.pr-status > div { min-height: auto; border-right: 0; border-bottom: 1px solid var(--pr-line); }
   .pr-section, .pr-dark, .pr-layer-five, .pr-paths, .pr-company-hero, .pr-company-snapshot, .pr-evidence { width: calc(100% - 28px); }.pr-section { padding: 72px 0; }.pr-dark { padding: 38px 18px; }.pr-section > header { grid-template-columns: 1fr; gap: 18px; }.pr-section h2 { font-size: 2.65rem; }.pr-section > header div > p { font-size: 15px; }
   .pr-snapshot, .pr-rank-grid, .pr-layer-grid { grid-template-columns: 1fr; }.pr-snapshot article { min-height: 165px; }.pr-chart-toolbar { align-items: flex-start; flex-direction: column; }.pr-tabs { width: 100%; }.pr-tabs button { flex: 1; }.pr-chart-scroll svg { min-width: 700px; }

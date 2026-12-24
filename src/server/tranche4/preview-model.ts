@@ -28,7 +28,7 @@ type ChartValue = {
   value?: string | null;
   unit?: string | null;
   currency?: string | null;
-  fiscalYear?: string | null;
+  fiscalYear?: string | number | null;
   fiscalPeriod?: string | null;
   periodClass?: string | null;
   periodEnd?: string | null;

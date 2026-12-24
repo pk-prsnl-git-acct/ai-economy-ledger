@@ -12,6 +12,7 @@ async function respond(request: Request) {
   if (!["json", "csv"].includes(format)) return failure(400, "unknown_format");
   const insights = await getActiveInsights();
   if (!insights) return failure(503, "insights_unavailable");
+  if (params.get("releaseId") && params.get("releaseId") !== insights.binding.releaseId) return failure(409, "release_changed_reload_view");
   const { binding } = insights;
   const headers = { "Cache-Control": "public, max-age=60", "X-Release-Id": binding.releaseId, "X-Content-Type-Options": "nosniff" };
   const csv = (header: string[], rows: Array<Array<string | number | null | undefined>>) => new Response(toCsv(["releaseId", ...header], rows.map((row) => [binding.releaseId, ...row])), { headers: { ...headers, "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="ai-economy-ledger-${view}.csv"` } });

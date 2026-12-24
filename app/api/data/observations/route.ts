@@ -10,6 +10,7 @@ async function respond(request: Request) {
   const insights = await getActiveInsights();
   if (!insights) return failure(503, "filtered_export_unavailable");
   const input = Object.fromEntries(new URL(request.url).searchParams);
+  if (input.releaseId && input.releaseId !== insights.binding.releaseId) return failure(409, "release_changed_reload_view");
   const artifact = await readExplorer(insights);
   const { filters, ignored } = parseExplorerFilters(input, artifact);
   if (ignored.length) return failure(400, `unknown_${ignored[0]}`);

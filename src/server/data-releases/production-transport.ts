@@ -155,12 +155,12 @@ export function createProductionReleaseTransport(binding: FetchBinding, token: s
     try {
       response = await binding.fetch(new Request("https://data-engine.internal/internal/release-history/index.json", { headers: { authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(PRIVATE_SERVICE_TIMEOUT_MS) }));
     } catch { reject("private service is unavailable"); }
-    if (response.status === 404 || response.status === 401) return null;
+    if (response.status === 404) return null;
     if (!response.ok) reject(`private service returned ${response.status}`);
     const value = await response.json() as { currentReleaseId?: string; releases?: ReleaseHistoryEntry[] };
     const current = await index();
     if (value.currentReleaseId !== current.releaseId || !Array.isArray(value.releases) || value.releases.length > 24) reject("invalid release history");
-    if (value.releases.some((entry) => !releaseIdPattern.test(entry.releaseId) || !/^[a-f0-9]{64}$/.test(entry.manifestHash) || entry.status !== "published" || !Number.isFinite(Date.parse(entry.publishedAt)))) reject("invalid release history");
+    if (new Set(value.releases.map(entry => entry.releaseId)).size !== value.releases.length || value.releases.some((entry) => !releaseIdPattern.test(entry.releaseId) || !/^[a-f0-9]{64}$/.test(entry.manifestHash) || entry.status !== "published" || !Number.isFinite(Date.parse(entry.publishedAt)) || !Number.isSafeInteger(entry.latestSourceAttributedCount) || entry.latestSourceAttributedCount < 1 || !Number.isSafeInteger(entry.verifiedCount) || entry.verifiedCount < 0)) reject("invalid release history");
     return value.releases;
   }
 
@@ -169,7 +169,9 @@ export function createProductionReleaseTransport(binding: FetchBinding, token: s
     const entry = (await history())?.find((item) => item.releaseId === releaseId);
     if (!entry) throw new Error("Unknown production release");
     const read = async (file: string) => {
-      const response = await binding.fetch(new Request(`https://data-engine.internal/internal/release-history/${encodeURIComponent(releaseId)}/release/${file}`, { headers: { authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(PRIVATE_SERVICE_TIMEOUT_MS) }));
+      let response: Response;
+      try { response = await binding.fetch(new Request(`https://data-engine.internal/internal/release-history/${encodeURIComponent(releaseId)}/release/${file}`, { headers: { authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(PRIVATE_SERVICE_TIMEOUT_MS) })); }
+      catch { reject("private service is unavailable"); }
       if (!response.ok) reject(`private service returned ${response.status}`);
       if (response.headers.get("x-release-id") !== releaseId) reject("release response pointer mismatch");
       const bytes = Buffer.from(await response.arrayBuffer());
@@ -180,9 +182,10 @@ export function createProductionReleaseTransport(binding: FetchBinding, token: s
     if (sha256(manifestBytes) !== entry.manifestHash) reject("manifest trust-root mismatch");
     const manifestValue = JSON.parse(manifestBytes.toString("utf8")) as ReleaseManifest;
     const descriptor = manifestValue.artifacts.find((item) => item.name === name);
-    if (manifestValue.releaseId !== releaseId || !descriptor) reject("artifact absent from manifest");
+    if (manifestValue.releaseId !== releaseId || manifestValue.releaseContractVersion !== "public-dataset-release@34.0.0" || manifestValue.recordSchemaVersion !== "public-record@34.0.0" || manifestValue.publicationEnabled !== false || new Set(manifestValue.artifacts.map(item => item.name)).size !== manifestValue.artifacts.length || !descriptor) reject("historical manifest contract mismatch");
     const bytes = name === "manifest.json" ? manifestBytes : await read(name);
     if (name !== "manifest.json" && (!descriptor.sha256 || descriptor.sha256 !== sha256(bytes))) reject("artifact hash mismatch");
+    if (descriptor.byteLength !== null && descriptor.byteLength !== bytes.length) reject("artifact byte-length mismatch");
     return { name, bytes, hash: sha256(bytes), mediaType: descriptor.mediaType, releaseId, descriptor };
   }
 

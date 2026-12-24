@@ -1,5 +1,14 @@
 # Codex Memory
 
+## 2026-12-25 reviewed enhancement rollout
+
+- Owner approved fixing, merging and deploying the reviewed enhancement scope. Private PR #106 is the compatible producer/history companion; this public branch contains the separate consumer/UI changes.
+- Review fixes add live successor insights, complete historical readers, release guards on filtered downloads, real signed source inputs, typed fiscal years, working interim Trends views and bounded production fallback/release-detail pages.
+- Method `release-insights-method@1.1.0` and the regenerated Release 12 insights index `4197e9c0f19962dd1b0165c7d3a0237bf89c57c706ccce2f180c347717298abb` preserve the immutable dataset. The narrow Alphabet tag equivalence is supported by official comparative statements.
+- The public spending catalog remains empty until all 43 claims and five absence assessments receive attributable human review. No draft was published.
+- Details and rollout gates: `docs/REVIEWED_ENHANCEMENTS.md`. The final PR number and live outcomes are recorded as they become known.
+
+
 ## 2026-12-24 evidence-layer enhancements (local branch, not published)
 
 - Branch `feat/evidence-layer-enhancements`. No pull request, push or deployment has been made.

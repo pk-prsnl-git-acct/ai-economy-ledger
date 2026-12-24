@@ -76,7 +76,7 @@ test("unreviewed spending disclosures are never bundled", () => {
 const currentId = `dataset-release:12:${"a".repeat(20)}`, earlierId = `dataset-release:11:${"b".repeat(20)}`;
 function historyTransport({ status = 200, tamper = false } = {}) {
   const csv = "a,b\n1,2\n";
-  const manifest = JSON.stringify({ releaseId: earlierId, artifacts: [{ name: "manifest.json", mediaType: "application/json", sha256: null, byteLength: null }, { name: "records.csv", mediaType: "text/csv", sha256: sha256(csv), byteLength: csv.length }] });
+  const manifest = JSON.stringify({ releaseId: earlierId, releaseContractVersion: "public-dataset-release@34.0.0", recordSchemaVersion: "public-record@34.0.0", publicationEnabled: false, artifacts: [{ name: "manifest.json", mediaType: "application/json", sha256: null, byteLength: null }, { name: "records.csv", mediaType: "text/csv", sha256: sha256(csv), byteLength: csv.length }] });
   const hashOf = (value) => value.repeat(64);
   const index = { releaseId: currentId, status: "published", publicationEnabled: true, manifestHash: hashOf("1"), qualityReportHash: hashOf("2"), analyticsManifestHash: hashOf("3"), latestSourceAttributedCount: 1, verifiedCount: 0, sampleRecordCount: 0, criticalBreachCount: 0, publishedAt: "2026-12-24T00:00:00.000Z" };
   const history = { currentReleaseId: currentId, releases: [currentId, earlierId].map((releaseId) => ({ releaseId, status: "published", manifestHash: releaseId === earlierId ? sha256(manifest) : hashOf("1"), latestSourceAttributedCount: 1, verifiedCount: 0, publishedAt: "2026-12-24T00:00:00.000Z" })) };
@@ -97,6 +97,7 @@ test("earlier releases are checked against their own trust root", async () => {
   await assert.rejects(() => transport.historicalArtifact(earlierId, "../secret.json"), /unsafe artifact name/);
   await assert.rejects(() => historyTransport({ tamper: true }).historicalArtifact(earlierId, "records.csv"), /hash mismatch/);
   assert.equal(await historyTransport({ status: 404 }).history(), null);
+  await assert.rejects(() => historyTransport({ status: 401 }).history(), /returned 401/);
 });
 
 test("bars start at zero and missing values are not drawn as amounts", () => {

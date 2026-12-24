@@ -114,6 +114,7 @@ export type Tranche4Observation = {
   entityKey: string;
   financialScope: string;
   fiscalPeriod: string;
+  fiscalYear: string | number;
   metricKey: string;
   observationId: string;
   periodClass: "annual" | "quarter" | "ytd_interim";

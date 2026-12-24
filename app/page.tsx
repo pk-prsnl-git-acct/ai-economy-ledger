@@ -1,3 +1,4 @@
+import { PresentationUnavailable } from "@/components/presentation-unavailable";
 import type { Metadata } from "next";
 
 import { AppShell, HeroSection } from "@/components/ledger";
@@ -5,7 +6,7 @@ import { ReleaseUnavailablePanel } from "@/components/data-release";
 import { FiveLayerStack, LatestObservations, ReleaseSummary, ScopeLimitations } from "@/components/five-layer-overview";
 import { CandidatePreviewHome } from "@/components/tranche4-candidate-preview";
 import { ProductOverview } from "@/components/product-reset";
-import { isProductionReleaseUnavailable } from "@/src/server/data-releases/production-transport";
+import { getProductionReleaseTransport, isProductionReleaseUnavailable } from "@/src/server/data-releases/production-transport";
 import { currentReleaseId, getReleaseManifest, getReleaseRecords, getSources } from "@/src/server/data-releases/runtime";
 import { getTranche4ProductionModelIfActive } from "@/src/server/tranche4/production-model";
 import { getProductResetAnalyticsIfActive } from "@/src/server/product-reset/analytics";
@@ -34,6 +35,8 @@ export default async function HomePage() {
   }
   const tranche4 = await getTranche4ProductionModelIfActive();
   if (tranche4) return <AppShell><CandidatePreviewHome model={tranche4.model} mode="production" /></AppShell>;
+
+  if (await getProductionReleaseTransport()) return <AppShell><PresentationUnavailable /></AppShell>;
 
   let manifest;
   let latest;

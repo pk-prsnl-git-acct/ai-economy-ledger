@@ -92,6 +92,8 @@ type ArtifactDescriptor = {
 };
 
 export type ReleaseManifest = {
+  entityCounts?: Record<string, number>;
+  metricFamilyCounts?: Record<string, number>;
   releaseId: string;
   releaseSequence: number;
   releaseStatus: string;

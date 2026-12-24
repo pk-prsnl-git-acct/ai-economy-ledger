@@ -1,3 +1,4 @@
+import { PresentationUnavailable } from "@/components/presentation-unavailable";
 import type { Metadata } from "next";
 
 import { FiveLayerStack, ScopeLimitations } from "@/components/five-layer-overview";
@@ -5,7 +6,7 @@ import { ReleaseUnavailablePanel } from "@/components/data-release";
 import { AppShell, HeroSection } from "@/components/ledger";
 import { CandidateAiStack } from "@/components/tranche4-candidate-preview";
 import { ProductAiStack } from "@/components/product-reset";
-import { isProductionReleaseUnavailable } from "@/src/server/data-releases/production-transport";
+import { getProductionReleaseTransport, isProductionReleaseUnavailable } from "@/src/server/data-releases/production-transport";
 import { currentReleaseId, getReleaseRecords } from "@/src/server/data-releases/runtime";
 import { getTranche4ProductionModelIfActive } from "@/src/server/tranche4/production-model";
 import { getProductResetAnalyticsIfActive } from "@/src/server/product-reset/analytics";
@@ -22,6 +23,8 @@ export default async function AiStackPage() {
   if (product) return <AppShell variant="product"><ProductAiStack analytics={product} /></AppShell>;
   const tranche4 = await getTranche4ProductionModelIfActive();
   if (tranche4) return <AppShell><HeroSection route={route} /><CandidateAiStack model={tranche4.model} mode="production" /></AppShell>;
+
+  if (await getProductionReleaseTransport()) return <AppShell><PresentationUnavailable /></AppShell>;
 
   let records;
   try {
