@@ -427,6 +427,7 @@ export function CandidateDataCenter({ model, releaseId }: { model: Tranche4Previ
         <PreviewStat label="Analytics contract" value={model.catalog.contractVersion} detail="Schema version for release-bound analytical views" />
         <PreviewStat label="Withheld metrics" value={`${model.manifest.counts.withheldMetricCount}`} detail="Missing remains unavailable, never zero" />
       </div>
+      <p className="candidate-note">Ready-made views: <a href="/api/data/insights?view=cycle&format=csv">12-month totals</a> · <a href="/api/data/insights?view=growth&format=csv">growth rates</a> · <a href="/api/data/insights?view=changes&format=csv">release changes</a> (CSV)</p>
       <p className="candidate-note">API example <code>{`GET /api/data/releases/${encodeURIComponent(releaseId)}/records?lane=latest_source_attributed&format=json`}</code></p>
       <div className="candidate-data-actions" aria-label="Published data access">
         <a href={`/api/data/releases/${encodeURIComponent(releaseId)}/records?lane=latest_source_attributed&format=csv`}>CSV</a>

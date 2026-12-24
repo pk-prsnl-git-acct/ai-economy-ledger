@@ -8,8 +8,9 @@ import type { PublicTrustRecord } from "@/src/server/admin/public-trust/contract
 export function AppShell({ children, admin = false, variant = "default" }: { children: ReactNode; admin?: boolean; variant?: "default" | "product" }) {
   return (
     <div className={`app-shell ${variant === "product" ? "product-shell" : ""}`}>
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <TopNav admin={admin} />
-      <main id="main-content">{children}</main>
+      <main id="main-content" tabIndex={-1}>{children}</main>
       <footer className="site-footer">
         <span>AI Economy Ledger · Source-linked AI economy intelligence</span>
         <span><Link href={"/sources" as Route}>Sources</Link> · <Link href={"/methodology" as Route}>Methodology</Link> · Release-bound public data · No investment advice</span>
@@ -22,7 +23,7 @@ export function TopNav({ admin = false }: { admin?: boolean }) {
   const routes = admin ? adminRoutes : publicRoutes;
   const primaryRoutes = admin
     ? routes.slice(0, 4)
-    : ["/", "/ai-stack", "/market", "/companies", "/data"].map((href) => routes.find((route) => route.href === href)!);
+    : ["/", "/changes", "/market", "/companies", "/ai-stack", "/data"].map((href) => routes.find((route) => route.href === href)!);
 
   return (
     <header className="top-nav">

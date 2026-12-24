@@ -1,5 +1,15 @@
 # Project Tracker
 
+## 2026-12-24 evidence-layer enhancements (local branch, not published)
+
+- Branch `feat/evidence-layer-enhancements`. No pull request, push or deployment has been made.
+- The Overview leads with the latest reporting cycle, one main trend, the release's changes and AI Stack coverage with named gaps. The older shared window stays separate and labelled.
+- Trends uses three separate charts. Company pages add matching-period growth, interim charts, calculation inputs with filing links, short addresses and proper not-found responses.
+- The Data Explorer adds company, metric, period and year filters, and downloads that match the filters.
+- New: `/changes` with a feed, `/api/data/observations`, `/api/data/insights`, `/api/data/release-history`, sitemap, robots, `llms.txt` and citations.
+- `/spending` stays empty until a fully human-reviewed disclosure package is imported. The importer refuses drafts.
+- Insights are bound to one release and its manifest hash. A release without matching insights falls back to the earlier views; it never shows another release's analysis.
+
 ## 2026-12-24 release-driven public data refresh
 
 - GitHub PR #77 on `fix/release-driven-data-refresh` consumes the private release-presentation contract through the existing release service and Worker assets.

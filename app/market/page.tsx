@@ -9,6 +9,7 @@ import { isProductionReleaseUnavailable } from "@/src/server/data-releases/produ
 import { currentReleaseId, getReleaseManifest, getReleaseRecords, getSources } from "@/src/server/data-releases/runtime";
 import { getTranche4ProductionModelIfActive } from "@/src/server/tranche4/production-model";
 import { getProductResetAnalyticsIfActive } from "@/src/server/product-reset/analytics";
+import { getActiveInsights, readLatestCycle } from "@/src/server/release-insights/reader";
 import { routeMetadata } from "@/src/ui/metadata";
 import { findPublicRoute } from "@/src/ui/site-map";
 
@@ -17,9 +18,13 @@ export const metadata: Metadata = routeMetadata(route.title, route.description, 
 
 export const dynamic = "force-dynamic";
 
-export default async function MarketPage() {
+export default async function MarketPage({ searchParams }: { searchParams: Promise<{ view?: string | string[] }> }) {
   const product = await getProductResetAnalyticsIfActive();
-  if (product) return <AppShell variant="product"><ProductTrends analytics={product} /></AppShell>;
+  if (product) {
+    const insights = await getActiveInsights();
+    const view = (await searchParams).view;
+    return <AppShell variant="product"><ProductTrends analytics={product} cycle={insights ? await readLatestCycle(insights) : null} view={typeof view === "string" ? view : undefined} /></AppShell>;
+  }
   const tranche4 = await getTranche4ProductionModelIfActive("trends");
   if (tranche4) return <AppShell><HeroSection route={route} /><CandidateTrends model={tranche4.model} mode="production" /></AppShell>;
 

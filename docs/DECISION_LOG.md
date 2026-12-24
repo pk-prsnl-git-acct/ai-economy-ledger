@@ -2,6 +2,13 @@
 
 Material decisions use stable identifiers and remain append-only. Reversals reference the superseded decision.
 
+## 2026-12-24 two comparison windows
+
+- The latest-cycle window is the newest quarter reached by at least 80% of tracked companies. It answers what changed recently and names every company left out.
+- The shared window is the newest quarter reached by every company. Rankings and stack totals keep using it.
+- The two are always labelled and never combined.
+- The release list API keeps returning only the current release, because the private refresh depends on that. History has its own address.
+
 ## 2026-07-14 — Public app renders PR33 decisions without recomputing policy
 
 - Decision: consume the merged private PR33 `public-trust-admin-review@33.0.0`

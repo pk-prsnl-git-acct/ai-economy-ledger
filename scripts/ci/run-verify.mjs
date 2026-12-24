@@ -10,6 +10,7 @@ const checks = [
       "--test",
       "tests/repository.test.mjs",
       "tests/company-count-date-labels.test.mjs",
+      "tests/evidence-layer.test.mjs",
       "tests/runtime-scaffold.test.mjs",
       "tests/database-foundation.test.mjs",
       "tests/ux-shell.test.mjs",
