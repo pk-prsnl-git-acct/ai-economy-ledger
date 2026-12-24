@@ -10,13 +10,12 @@ for (const file of ["app/page.tsx", "app/market/page.tsx", "app/data/page.tsx", 
 
 test("production routes load bounded generated presentation assets", () => {
   const production = readFileSync("src/server/tranche4/production-model.ts", "utf8");
-  const presentation = readFileSync("src/server/tranche4/production-presentation.ts", "utf8");
-  assert.doesNotMatch(production, /getTranche4PreviewModel|candidate-contract/);
-  assert.match(production, /getRelease11SummaryModel/);
-  assert.match(production, /getRelease11TrendsModel/);
-  assert.match(production, /getRelease11CompanyModel/);
-  assert.match(production, /getRelease11ObservationPage/);
+  const presentation = readFileSync("src/server/data-releases/presentation.ts", "utf8");
+  assert.doesNotMatch(production, /getTranche4PreviewModel/);
+  assert.match(production, /getActivePresentation/);
+  assert.match(production, /readPresentationArtifact/);
   assert.match(presentation, /env\.ASSETS\.fetch/);
-  assert.match(presentation, /pageSize !== 50/);
+  assert.match(presentation, /index\.pageSize !== 50/);
+  assert.match(presentation, /entry\.byteLength > 512_000/);
   assert.doesNotMatch(presentation, /Promise\.all/);
 });

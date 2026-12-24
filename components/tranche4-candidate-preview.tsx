@@ -389,7 +389,7 @@ export function CandidateObservations({ model }: { model: Tranche4PreviewModel }
             <td>{label(row.metricKey)}</td>
             <td><strong aria-label={exactMoney(row.value, row.unit)} title={exactMoney(row.value, row.unit)}>{money(row.value, row.unit)}</strong><small>{row.unit}</small></td>
             <td>{label(row.periodClass)}<small>{row.fiscalPeriod} · {row.periodEnd}</small></td>
-            <td>{row.source.sourceName}<small>{row.source.form} · {row.source.accession}</small></td>
+            <td>{row.source.sourceName}<small>{row.source.form} · {row.source.accession} · Filed {row.source.filingDate}</small></td>
             <td>{label(row.trustState)}<small>{label(row.comparability)}</small></td>
             <td><code>{row.evidence.evidenceSetKey}</code></td>
           </tr>)}</tbody>
@@ -410,7 +410,7 @@ export function CandidateObservationExplorer({ result }: { result: Release11Obse
       <div className="panel-heading"><div><p className="panel-label">Data Explorer</p><h2 id="observation-ledger-heading">Current release observations</h2></div><span className="availability-state state-limited">{matched} matched</span></div>
       <p className="analytics-explainer">Search the current release without loading all {total} observations into one request or browser render. Values remain exact, source-linked, and separate by reported period class.</p>
       <form className="observation-filters" action="/observations"><label>Search<input name="q" defaultValue={query} placeholder="Company, metric, or fiscal period" /></label><button type="submit">Search</button></form>
-      {rows.length ? <><div className="table-scroll"><table><thead><tr><th>Company</th><th>Observation</th><th>Value</th><th>Fiscal period</th><th>Official source</th><th>Trust</th></tr></thead><tbody>{rows.map((row) => <tr key={row.observationId}><td>{row.displayName}</td><td>{humanMetricLabel(row.metricKey)}</td><td><strong aria-label={exactMoney(row.value, row.unit)} title={exactMoney(row.value, row.unit)}>{money(row.value, row.unit)}</strong><br /><small>{row.unit}</small></td><td>{label(row.periodClass)}<br /><small>{row.fiscalPeriod} · {row.periodEnd}</small></td><td><a className="source-link" href={row.source.lawfulSourceUrl} rel="noreferrer">{row.source.sourceName}</a><br /><small>{row.source.form} · {row.source.accession}</small></td><td>{label(row.trustState)}<br /><small>{label(row.comparability)}</small></td></tr>)}</tbody></table></div><nav className="observation-pagination" aria-label="Observation results pages"><span>Showing {(activePage - 1) * pageSize + 1}-{Math.min(activePage * pageSize, matched)} of {matched}</span>{activePage > 1 ? <Link href={pageHref(activePage - 1)}>Previous</Link> : <span aria-hidden="true" />}{activePage < pageCount ? <Link href={pageHref(activePage + 1)}>Next</Link> : <span aria-hidden="true" />}</nav></> : <p className="empty-observation-state">No published observations match this search. Missing coverage is not represented as zero.</p>}
+      {rows.length ? <><div className="table-scroll"><table><thead><tr><th>Company</th><th>Observation</th><th>Value</th><th>Fiscal period</th><th>Official source</th><th>Trust</th></tr></thead><tbody>{rows.map((row) => <tr key={row.observationId}><td>{row.displayName}</td><td>{humanMetricLabel(row.metricKey)}</td><td><strong aria-label={exactMoney(row.value, row.unit)} title={exactMoney(row.value, row.unit)}>{money(row.value, row.unit)}</strong><br /><small>{row.unit}</small></td><td>{label(row.periodClass)}<br /><small>{row.fiscalPeriod} · {row.periodEnd}</small></td><td><a className="source-link" href={row.source.lawfulSourceUrl} rel="noreferrer">{row.source.sourceName}</a><br /><small>{row.source.form} · {row.source.accession} · Filed {row.source.filingDate}</small></td><td>{label(row.trustState)}<br /><small>{label(row.comparability)}</small></td></tr>)}</tbody></table></div><nav className="observation-pagination" aria-label="Observation results pages"><span>Showing {(activePage - 1) * pageSize + 1}-{Math.min(activePage * pageSize, matched)} of {matched}</span>{activePage > 1 ? <Link href={pageHref(activePage - 1)}>Previous</Link> : <span aria-hidden="true" />}{activePage < pageCount ? <Link href={pageHref(activePage + 1)}>Next</Link> : <span aria-hidden="true" />}</nav></> : <p className="empty-observation-state">No published observations match this search. Missing coverage is not represented as zero.</p>}
     </section>
   );
 }
@@ -422,11 +422,14 @@ export function CandidateDataCenter({ model, releaseId }: { model: Tranche4Previ
       <div className="panel-heading"><div><p className="panel-label">Published data</p><h2>Release access, lineage and unavailable views</h2></div><span className="availability-state state-limited">System validated</span></div>
       <div className="candidate-data-grid">
         <PreviewStat label="Active release" value={`Release ${releaseSequence}`} detail="Live immutable release pointer" />
-        <PreviewStat label="Dataset lineage" value={model.manifest.manifestHash.slice(0, 20)} detail="Candidate 8 source lineage hash, not the live release manifest" />
+        <PreviewStat label="Dataset lineage" value={model.manifest.manifestHash.slice(0, 20)} detail="Source dataset lineage hash" />
         <PreviewStat label="Analytics contract" value={model.catalog.contractVersion} detail="Schema version for release-bound analytical views" />
         <PreviewStat label="Withheld metrics" value={`${model.manifest.counts.withheldMetricCount}`} detail="Missing remains unavailable, never zero" />
       </div>
+      <p className="candidate-note">API example <code>{`GET /api/data/releases/${encodeURIComponent(releaseId)}/records?lane=latest_source_attributed&format=json`}</code></p>
       <div className="candidate-data-actions" aria-label="Published data access">
+        <a href={`/api/data/releases/${encodeURIComponent(releaseId)}/records?lane=latest_source_attributed&format=csv`}>CSV</a>
+        <a href={`/api/data/releases/${encodeURIComponent(releaseId)}/records?lane=latest_source_attributed&format=json`}>JSON</a>
         <Link href={(`/data/releases/${encodeURIComponent(releaseId)}`) as Route}>Release details</Link>
         <Link href={"/api/data/analytics" as Route}>Analytics API</Link>
         <Link href={"/observations" as Route}>Data Explorer</Link>
@@ -554,7 +557,7 @@ function CompanyDataEvidence({ annual, interim, interimHistory, histories, obser
                 <td>{humanMetricLabel(row.metricKey)}</td>
                 <td><strong aria-label={exactMoney(row.value, row.unit)} title={exactMoney(row.value, row.unit)}>{money(row.value, row.unit)}</strong><small>{row.unit}</small></td>
                 <td>{label(row.periodClass)}<small>{row.fiscalPeriod} · {row.periodEnd}</small></td>
-                <td><a className="source-link" href={row.source.lawfulSourceUrl} rel="noreferrer">{row.source.sourceName}</a><small>{row.source.form} · {row.source.accession}</small></td>
+                <td><a className="source-link" href={row.source.lawfulSourceUrl} rel="noreferrer">{row.source.sourceName}</a><small>{row.source.form} · {row.source.accession} · Filed {row.source.filingDate}</small></td>
                 <td><code>{row.evidence.evidenceSetKey}</code></td>
                 <td>{label(row.trustState)}<small>{label(row.comparability)}</small></td>
               </tr>)}</tbody>

@@ -1,60 +1,46 @@
 import "server-only";
 
-import { currentReleaseId, getReleaseManifest } from "@/src/server/data-releases/runtime";
-import { getProductionReleaseTransport } from "@/src/server/data-releases/production-transport";
-import {
-  getRelease11CompanyModel,
-  getRelease11ObservationPage,
-  getRelease11SummaryModel,
-  getRelease11TrendsModel
-} from "./production-presentation";
-
-export const TRANCHE4_CANDIDATE_ID = "set1-candidate:8:4a293cead8f3d491c723";
-export const TRANCHE4_CANDIDATE_MANIFEST_HASH = "3afdae1fcd8dc76d0e54d75e256979ac8cf55e37eab414351786bb08abc0ecaf";
-// The published release is derived from the immutable Candidate 8 release
-// bundle. This is a data trust root, not a release sequence or pointer hash.
-// Exact immutable input root declared by the published Release 11 manifest.
-// Successor releases must continue to fall back unless explicitly rebound.
-export const TRANCHE4_INPUT_SET_HASH = "e0466b671f316b7642db9409f243630c8149f8f064b55dd641b5da9f05aa9686";
-async function activeReleaseState() {
-  const transport = await getProductionReleaseTransport();
-  if (transport) {
-    const { index, manifest } = await transport.manifest();
-    return { releaseId: index.releaseId, manifest };
-  }
-
-  const releaseId = await currentReleaseId();
-  const manifest = await getReleaseManifest(releaseId);
-  return { releaseId, manifest };
-}
-
-async function activeReleaseMatchesCandidate8() {
-  const active = await activeReleaseState();
-  // The richer Set 1 surfaces may only use these embedded immutable bytes when
-  // the live, validated release explicitly declares the same input trust root.
-  // A successor release therefore falls back to the release-artifact surfaces
-  // rather than displaying stale Candidate 8 observations.
-  if (active.manifest.inputSetHash !== TRANCHE4_INPUT_SET_HASH) return null;
-  return active;
-}
+import { getActivePresentation, readPresentationArtifact } from "@/src/server/data-releases/presentation";
+import type { Tranche4Observation } from "./candidate-contract";
+import type { Tranche4PreviewModel } from "./preview-model";
+import type { Release11ObservationPage } from "./production-presentation";
 
 export async function getTranche4ProductionModelIfActive(scope: "summary" | "trends" | { company: string } = "summary") {
-  const active = await activeReleaseMatchesCandidate8();
+  const active = await getActivePresentation();
   if (!active) return null;
-  const model = scope === "trends"
-    ? await getRelease11TrendsModel()
-    : typeof scope === "object"
-      ? await getRelease11CompanyModel(scope.company)
-      : await getRelease11SummaryModel();
-  if (!model) return null;
-  if (model.manifest.candidateId !== TRANCHE4_CANDIDATE_ID || model.manifest.manifestHash !== TRANCHE4_CANDIDATE_MANIFEST_HASH) {
-    throw new Error("Tranche 4 production model rejected: candidate trust root mismatch");
+  const summary = await readPresentationArtifact<Tranche4PreviewModel>(active, "presentation-summary.json");
+  if (scope === "summary") return { releaseId: active.index.binding.releaseId, model: summary };
+  let name = "presentation-trends.json";
+  if (typeof scope === "object") {
+    if (!/^entity:company:[a-z0-9-]+$/.test(scope.company) || !summary.entities.some((entity) => entity.entityKey === scope.company)) return null;
+    name = `presentation-company-${scope.company.split(":").at(-1)}.json`;
   }
-  return { releaseId: active.releaseId, model };
+  const detail = await readPresentationArtifact<Pick<Tranche4PreviewModel, "histories" | "interimHistory" | "observations">>(active, name);
+  return { releaseId: active.index.binding.releaseId, model: { ...summary, ...detail } };
 }
 
 export async function getTranche4ProductionObservationPageIfActive(page: number, query: string) {
-  const active = await activeReleaseMatchesCandidate8();
+  const active = await getActivePresentation();
   if (!active) return null;
-  return { releaseId: active.releaseId, result: await getRelease11ObservationPage(page, query) };
+  const { index } = active;
+  const normalizedQuery = query.trim().toLowerCase().slice(0, 200);
+  const search = normalizedQuery ? await readPresentationArtifact<Array<{ index: number; search: string }>>(active, "presentation-search-index.json") : null;
+  const matches = search?.filter((entry) => entry.search.includes(normalizedQuery)).map((entry) => entry.index);
+  const matched = matches?.length ?? index.binding.observationCount;
+  const pageCount = Math.max(1, Math.ceil(matched / index.pageSize));
+  const activePage = Math.min(Math.max(Number.isSafeInteger(page) ? page : 1, 1), pageCount);
+  const offset = (activePage - 1) * index.pageSize;
+  const selected = matches ? matches.slice(offset, offset + index.pageSize) : Array.from({ length: Math.min(index.pageSize, matched - offset) }, (_, position) => offset + position);
+  const grouped = new Map<number, number[]>();
+  for (const position of selected) {
+    const sourcePage = Math.floor(position / index.pageSize);
+    grouped.set(sourcePage, [...(grouped.get(sourcePage) ?? []), position % index.pageSize]);
+  }
+  const rows: Tranche4Observation[] = [];
+  for (const [sourcePage, positions] of grouped) {
+    const source = await readPresentationArtifact<Tranche4Observation[]>(active, index.pages[sourcePage].path);
+    for (const position of positions) rows.push(source[position]);
+  }
+  const result: Release11ObservationPage = { rows, total: index.binding.observationCount, matched, page: activePage, pageCount, query: normalizedQuery };
+  return { releaseId: index.binding.releaseId, result };
 }

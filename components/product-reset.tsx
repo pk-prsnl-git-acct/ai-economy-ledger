@@ -20,7 +20,7 @@ function Hero({ eyebrow, title, accent, copy, children }: { eyebrow: string; tit
 }
 function CommonStatus({ analytics }: { analytics: ProductResetAnalytics }) {
   const p = analytics.commonPeriod;
-  return <section className="pr-status" aria-label="Common-period data status"><div><strong>{p.commonComparisonQuarter} common comparison window</strong><span>Data through {p.dataThrough}</span></div><div><b>{p.reconciledCompanyCount} / {p.totalTrackedCompanyCount}</b><span>companies reconciled</span></div><div><b>{p.newerPartialQuarterCompanyCount} / {p.totalTrackedCompanyCount}</b><span>newer-quarter updates received</span></div></section>;
+  return <section className="pr-status" aria-label="Common-period data status"><div><strong>{p.commonComparisonQuarter} common comparison window</strong><span>Fiscal periods through {p.dataThrough}</span>{analytics.release ? <span>Release date {analytics.release.effectiveAt.slice(0, 10)} · {analytics.release.releaseId}</span> : null}</div><div><b>{p.reconciledCompanyCount} / {p.totalTrackedCompanyCount}</b><span>companies reconciled</span></div><div><b>{p.newerPartialQuarterCompanyCount} / {p.totalTrackedCompanyCount}</b><span>newer-quarter updates received</span></div></section>;
 }
 function aggregate(analytics: ProductResetAnalytics, key: keyof ProductCompany["metrics"]) {
   const valid = analytics.companies.map((company) => company.metrics[key]).filter((metric) => metric.status !== "unavailable" && metric.value);
