@@ -35,6 +35,8 @@ export type ProductionArtifact = {
   releaseId: string;
 };
 
+export type ReleaseHistoryEntry = { releaseId: string; status: "published"; manifestHash: string; latestSourceAttributedCount: number; verifiedCount: number; publishedAt: string };
+
 const releaseIdPattern = /^dataset-release:[1-9]\d*:[a-f0-9]{20}$/;
 const artifactNamePattern = /^(?:[a-z0-9][a-z0-9-]*\.(?:json|csv|md)|analytics\/[a-z0-9][a-z0-9-]*\.json|quality\/report\.json)$/;
 const privateMaterial = /(?:authorization|cookie|service_role|signed_url|storage_key|revieweremail|private note|file:\/\/|\/users\/|\/private\/)/i;
@@ -147,7 +149,44 @@ export function createProductionReleaseTransport(binding: FetchBinding, token: s
     return { ...value, descriptor };
   }
 
-  return Object.freeze({ index, manifest, artifact, verifiedArtifact });
+  // Older private Workers have no history route. A 404 means "history unavailable", not a failed page.
+  async function history(): Promise<ReleaseHistoryEntry[] | null> {
+    let response: Response;
+    try {
+      response = await binding.fetch(new Request("https://data-engine.internal/internal/release-history/index.json", { headers: { authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(PRIVATE_SERVICE_TIMEOUT_MS) }));
+    } catch { reject("private service is unavailable"); }
+    if (response.status === 404 || response.status === 401) return null;
+    if (!response.ok) reject(`private service returned ${response.status}`);
+    const value = await response.json() as { currentReleaseId?: string; releases?: ReleaseHistoryEntry[] };
+    const current = await index();
+    if (value.currentReleaseId !== current.releaseId || !Array.isArray(value.releases) || value.releases.length > 24) reject("invalid release history");
+    if (value.releases.some((entry) => !releaseIdPattern.test(entry.releaseId) || !/^[a-f0-9]{64}$/.test(entry.manifestHash) || entry.status !== "published" || !Number.isFinite(Date.parse(entry.publishedAt)))) reject("invalid release history");
+    return value.releases;
+  }
+
+  async function historicalArtifact(releaseId: string, name: string) {
+    if (!releaseIdPattern.test(releaseId) || !/^[a-z0-9][a-z0-9-]*\.(?:json|csv|md)$/.test(name)) reject("unsafe artifact name");
+    const entry = (await history())?.find((item) => item.releaseId === releaseId);
+    if (!entry) throw new Error("Unknown production release");
+    const read = async (file: string) => {
+      const response = await binding.fetch(new Request(`https://data-engine.internal/internal/release-history/${encodeURIComponent(releaseId)}/release/${file}`, { headers: { authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(PRIVATE_SERVICE_TIMEOUT_MS) }));
+      if (!response.ok) reject(`private service returned ${response.status}`);
+      if (response.headers.get("x-release-id") !== releaseId) reject("release response pointer mismatch");
+      const bytes = Buffer.from(await response.arrayBuffer());
+      if (privateMaterial.test(bytes.toString("utf8"))) reject("private material detected");
+      return bytes;
+    };
+    const manifestBytes = await read("manifest.json");
+    if (sha256(manifestBytes) !== entry.manifestHash) reject("manifest trust-root mismatch");
+    const manifestValue = JSON.parse(manifestBytes.toString("utf8")) as ReleaseManifest;
+    const descriptor = manifestValue.artifacts.find((item) => item.name === name);
+    if (manifestValue.releaseId !== releaseId || !descriptor) reject("artifact absent from manifest");
+    const bytes = name === "manifest.json" ? manifestBytes : await read(name);
+    if (name !== "manifest.json" && (!descriptor.sha256 || descriptor.sha256 !== sha256(bytes))) reject("artifact hash mismatch");
+    return { name, bytes, hash: sha256(bytes), mediaType: descriptor.mediaType, releaseId, descriptor };
+  }
+
+  return Object.freeze({ index, manifest, artifact, verifiedArtifact, history, historicalArtifact });
 }
 
 export type ProductionReleaseTransport = ReturnType<typeof createProductionReleaseTransport>;

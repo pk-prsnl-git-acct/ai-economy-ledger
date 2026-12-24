@@ -53,6 +53,12 @@ export async function listReleases() {
   }];
 }
 
+// Null means the connected private service cannot list history yet. The active release is unaffected.
+export async function listReleaseHistory() {
+  const transport = await getProductionReleaseTransport();
+  return transport ? transport.history() : null;
+}
+
 export async function currentReleaseId() {
   const transport = await getProductionReleaseTransport();
   return transport ? (await transport.index()).releaseId : embeddedCurrentReleaseId();
@@ -121,7 +127,7 @@ export async function getArtifact(releaseId: string, name: string) {
   const normalizedReleaseId = normalizeReleaseId(releaseId);
   const transport = await getProductionReleaseTransport();
   if (!transport) return getEmbeddedArtifact(normalizedReleaseId, name);
-  if ((await transport.index()).releaseId !== normalizedReleaseId) throw new Error("Unknown production release");
+  if ((await transport.index()).releaseId !== normalizedReleaseId) return transport.historicalArtifact(normalizedReleaseId, name);
   return transport.verifiedArtifact(name);
 }
 
