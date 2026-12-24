@@ -21,7 +21,7 @@ export function formatPublicDate(value: string | null | undefined) {
 }
 
 export function formatReleaseStatus(status: string | null | undefined) { return status === "published" ? "Published" : humanizeEnum(status); }
-export function formatReleaseLabel({ sequence, status, effectiveAt }: { sequence: number; status: string; effectiveAt: string }) { return `Release ${sequence} · ${formatReleaseStatus(status)} ${formatPublicDate(effectiveAt)}`; }
+export function formatReleaseLabel({ sequence, status, effectiveAt }: { sequence: number; status: string; effectiveAt: string }) { return `Release ${sequence} · ${formatReleaseStatus(status)} · effective ${formatPublicDate(effectiveAt)}`; }
 export function formatMethodologyVersion(value: string | null | undefined) { return value ? `Methodology version ${value.replace(/^methodology@/i, "")}` : "Methodology version unavailable"; }
 export function formatSourceClass(value: string | null | undefined) { return humanizeEnum(value); }
 export function formatRightsState(value: string | null | undefined) { return humanizeEnum(value); }

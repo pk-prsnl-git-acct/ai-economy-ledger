@@ -47,7 +47,7 @@ test("Tranche 4 visual product renders from candidate-bound Contract D artifacts
   assert.match(component, /humanMetricLabel/);
   assert.match(component, /formatFinancialValue/);
   assert.match(component, /formatExactFinancialValue/);
-  assert.match(component, /Latest Filing Pulse/);
+  assert.match(component, /Latest Reported Periods/);
   assert.match(component, /System validated/);
   assert.match(component, /Company-wide Capex Leaders/);
   assert.match(component, /Scale vs Capex \+ R&D/);

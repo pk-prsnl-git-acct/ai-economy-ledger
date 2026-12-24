@@ -94,7 +94,7 @@ export function CandidatePreviewHome({ model, mode = "preview" }: { model: Tranc
       <section className="candidate-hero" aria-labelledby="candidate-title">
         <p className="eyebrow">{mode === "production" ? "AI economy intelligence" : "AI economy intelligence preview"}</p>
         <h1 id="candidate-title">Track the public-company money flows behind the AI stack.</h1>
-        <p className="lede">This release follows 17 public companies across revenue, company-wide capex, and R&D. The view is evidence-gated, annual and interim periods stay separate, and unavailable metrics stay visible.</p>
+        <p className="lede">This release follows {model.manifest.counts.entityCount} public companies across revenue, company-wide capex, and R&D. The view is evidence-gated, annual and interim periods stay separate, and unavailable metrics stay visible.</p>
         <div className="candidate-facts" aria-label="Candidate summary">
           <span><strong>{model.manifest.counts.entityCount}</strong> companies</span>
           <span><strong>{model.manifest.counts.latestAnnualIncludedCount}</strong> current annual slots</span>
@@ -109,13 +109,13 @@ export function CandidatePreviewHome({ model, mode = "preview" }: { model: Tranc
       </section> : null}
 
       <section className="candidate-grid" aria-label="Coverage summary">
-        <PreviewStat label="Coverage" value="17 companies" detail="Set 1 spans the approved Taxonomy v2 public-company cohort." />
+        <PreviewStat label="Coverage" value={`${model.manifest.counts.entityCount} companies`} detail="Set 1 spans the approved Taxonomy v2 public-company cohort." />
         <PreviewStat label="Current data" value="48 included" detail="Revenue, capex, and R&D current annual slots; three remain withheld." />
         <PreviewStat label="Trust state" value="System validated" detail={`${model.trustCounts.systemValidated} values passed system validation. Human verification is a separate, optional review state.`} />
         <PreviewStat label="Downloads" value="Exact values retained" detail="JSON and CSV remain available in Data Explorer and Release details." />
       </section>
 
-      <PreviewSection title="Latest Filing Pulse" question="Newest reported interim periods remain separate from annual comparisons." view={annualView} mode={mode}>
+      <PreviewSection title="Latest Reported Periods" question="Newest reported interim periods remain separate from annual comparisons." view={annualView} mode={mode}>
         <LatestFilingPulse model={model} />
       </PreviewSection>
 
@@ -205,7 +205,7 @@ function BarList({ values, valueLabel }: { values: ChartValue[]; valueLabel: str
 }
 
 function LatestFilingPulse({ model }: { model: Tranche4PreviewModel }) {
-  return <div className="candidate-filing-pulse" role="list" aria-label="Latest filing pulse by company">{model.entities.map((entity) => {
+  return <div className="candidate-filing-pulse" role="list" aria-label="Latest reported periods by company">{model.entities.map((entity) => {
     const records = model.interim.chartReadyValues.filter((value) => value.entityKey === entity.entityKey);
     const latest = [...records].sort((a, b) => `${b.periodEnd}:${b.fiscalPeriod}`.localeCompare(`${a.periodEnd}:${a.fiscalPeriod}`))[0];
     const metrics = latest ? records.filter((value) => value.periodEnd === latest.periodEnd && value.fiscalPeriod === latest.fiscalPeriod) : [];
