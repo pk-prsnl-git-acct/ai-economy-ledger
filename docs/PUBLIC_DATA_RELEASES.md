@@ -1,5 +1,10 @@
 # Public Data Releases
 
+## Reviewed release insights
+
+See [Reviewed evidence-layer release](REVIEWED_ENHANCEMENTS.md) for method 1.1, the separately labelled latest-cycle/shared windows, validated historical reads, release-bound filtered exports and the strict human-review publication gate. Original published artifacts retain their exact historical wording and bytes.
+
+
 ## Release-driven presentation — 2026-12-24
 
 Public PR #77 consumes the presentation package produced by private PR #104. The active validated release manifest and analytics manifest bind the presentation index, which names bounded summary, company, search and observation-page payloads by SHA-256 and byte length. Each envelope repeats the release, manifest, input-set and schema binding. Compatible successor releases use the same reader. Corrupt or mismatched advertised packages fail closed. Releases without an advertised compatible package use an exact bundled package when available, or the existing explicit fallback.

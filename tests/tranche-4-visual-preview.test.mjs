@@ -47,7 +47,7 @@ test("Tranche 4 visual product renders from candidate-bound Contract D artifacts
   assert.match(component, /humanMetricLabel/);
   assert.match(component, /formatFinancialValue/);
   assert.match(component, /formatExactFinancialValue/);
-  assert.match(component, /Latest Filing Pulse/);
+  assert.match(component, /Latest Reported Periods/);
   assert.match(component, /System validated/);
   assert.match(component, /Company-wide Capex Leaders/);
   assert.match(component, /Scale vs Capex \+ R&D/);
@@ -126,7 +126,7 @@ test("Tranche 4 UX uses centralized public labels and preserves compatibility ro
   assert.match(observationsPage, /ObservationLedger/);
   assert.match(observationsPage, /getTranche4ProductionObservationPageIfActive/);
   assert.match(observationsPage, /CandidateObservationExplorer/);
-  assert.match(shell, /\["\/", "\/ai-stack", "\/market", "\/companies", "\/data"\]/);
+  assert.match(shell, /\["\/", "\/changes", "\/market", "\/companies", "\/ai-stack", "\/data"\]/);
   assert.match(shell, /href=\{\"\/observations\" as Route\}>Data Explorer/);
   assert.match(shell, /\/sources/);
   assert.match(shell, /\/methodology/);

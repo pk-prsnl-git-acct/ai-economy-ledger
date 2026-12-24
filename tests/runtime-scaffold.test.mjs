@@ -5,10 +5,10 @@ import test from "node:test";
 test("runtime dependencies and scripts are pinned", () => {
   const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 
-  assert.equal(pkg.dependencies.next, "16.2.10");
+  assert.equal(pkg.dependencies.next, "16.5.2");
   assert.equal(pkg.dependencies.react, "19.2.7");
-  assert.equal(pkg.devDependencies["@opennextjs/cloudflare"], "1.20.1");
-  assert.equal(pkg.devDependencies.wrangler, "4.110.0");
+  assert.equal(pkg.devDependencies["@opennextjs/cloudflare"], "1.21.2");
+  assert.equal(pkg.devDependencies.wrangler, "4.177.0");
   assert.equal(pkg.devDependencies.typescript, "6.0.3");
   assert.equal(pkg.devDependencies.eslint, "9.39.4");
   assert.equal(pkg.scripts.build, "next build");

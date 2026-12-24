@@ -30,7 +30,7 @@ export function ReleaseSummary({ manifest, records, sources }: { manifest: Relea
     <article className="release-summary-card"><span>Fiscal periods</span><strong>{periods || "Unavailable"}</strong><small>Periods remain attached to each observation.</small></article>
     <article className="release-summary-card"><span>Human-verified records</span><strong>{humanVerifiedCount}</strong><small>System validation remains distinct from human verification.</small></article>
     <article className="release-summary-card"><span>Quality state</span><strong>Release-bound</strong><small>Hash-verified public release contract.</small></article>
-    <article className="release-summary-card"><span>Current release date</span><strong>{manifest.effectiveAt.slice(0, 10)}</strong><small>Release {manifest.releaseSequence}.</small></article>
+    <article className="release-summary-card"><span>Current release effective date</span><strong>{manifest.effectiveAt.slice(0, 10)}</strong><small>Release {manifest.releaseSequence}.</small></article>
   </section>;
 }
 

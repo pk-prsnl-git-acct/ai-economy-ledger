@@ -11,7 +11,7 @@ function presentation() {
 test("public presentation helpers humanize fiscal, release, methodology, source, and trust labels", () => {
   assert.deepEqual(presentation(), {
     fiscal: ["FY2016", "FY2025", "Q1 FY2026"],
-    release: "Release 1 · Published Jul 14, 2026",
+    release: "Release 1 · Published · effective Jul 14, 2026",
     trust: "Source-attributed",
     source: "Official Public Metadata And Structured Facts",
     methodology: "Methodology version 31.0",

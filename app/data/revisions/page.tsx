@@ -24,5 +24,5 @@ export default async function RevisionsPage() {
     if (!isProductionReleaseUnavailable(error)) throw error;
     return <AppShell><HeroSection route={route} /><DataNavigation /><ReleaseUnavailablePanel surface="revision history" /></AppShell>;
   }
-  return <AppShell><HeroSection route={route} /><CandidateNotice /><DataNavigation /><section className="panel empty-feed"><p className="panel-label">Current release delta</p><h2>{revisionCount === 0 ? "No prior release, so no semantic delta" : `${revisionCount} revision events`}</h2><p>The first candidate establishes immutable history. Future value, metadata, trust, visibility, eligibility, source, amendment, restatement, supersession, and withdrawal changes will appear here instead of rewriting it.</p></section></AppShell>;
+  return <AppShell><HeroSection route={route} /><CandidateNotice /><DataNavigation /><section className="panel empty-feed"><p className="panel-label">Current release delta</p><h2>{revisionCount === 0 ? "No prior release, so no semantic delta" : `${revisionCount} revision events`}</h2><p>Revision events include value, metadata, trust, visibility, eligibility, source, amendment, restatement, supersession and withdrawal changes. A revision count is not a count of new financial values.</p></section></AppShell>;
 }

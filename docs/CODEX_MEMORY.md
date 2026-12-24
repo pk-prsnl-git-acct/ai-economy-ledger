@@ -1,5 +1,30 @@
 # Codex Memory
 
+## 2026-12-25 visual narrative completion (PR #78)
+
+The homepage leads with an indexed visual comparison on one identical 19-company panel with matching fiscal endpoints: capital spending $776.9B, up 86.3%; revenue $2.532T, up 25.4%. A proportional stacked chart shows the top five companies account for 96.3% of that panel’s spending. Company links expose calculation inputs and official filings; expandable comparison details name every included/excluded company and both endpoints. The shared stack window is separately labelled 2026-Q1 across 22 companies, while the lead panel uses 2026-Q3. Raw release identifiers and citations remain expandable; internal bindings and export provenance remain exact.
+
+Method 1.2 adds the paired panel, retains the narrow reviewed Alphabet transition, and preserves exact concept identity beyond that transition window. Prior immutable release/sidecar folders remain intact.
+
+## 2026-12-25 reviewed enhancement rollout
+
+- Owner approved fixing, merging and deploying the reviewed enhancement scope. Private PR #106 is the compatible producer/history companion; this public branch contains the separate consumer/UI changes.
+- Review fixes add live successor insights, complete historical readers, release guards on filtered downloads, real signed source inputs, typed fiscal years, working interim Trends views and bounded production fallback/release-detail pages.
+- Method `release-insights-method@1.2.0` and the regenerated Release 12 insights index `a1b1484136068a26f2f5d0ad3df244ed85c92e4534f3cf8b9e665fbc81f11377` preserve the immutable dataset. The narrow Alphabet tag equivalence is supported by official comparative statements.
+- The public spending catalog remains empty until all 43 claims and five absence assessments receive attributable human review. No draft was published.
+- Details and rollout gates: `docs/REVIEWED_ENHANCEMENTS.md`. Public GitHub PR #78 contains this scope. Security review upgraded the affected framework/adapter/toolchain and compatible transitive dependencies; the full locked audit is clean. Final live outcomes are recorded after rollout.
+
+
+## 2026-12-24 evidence-layer enhancements (local branch, not published)
+
+- Branch `feat/evidence-layer-enhancements`. No pull request, push or deployment has been made.
+- The Overview leads with the latest reporting cycle, one main trend, the release's changes and AI Stack coverage with named gaps. The older shared window stays separate and labelled.
+- Trends uses three separate charts. Company pages add matching-period growth, interim charts, calculation inputs with filing links, short addresses and proper not-found responses.
+- The Data Explorer adds company, metric, period and year filters, and downloads that match the filters.
+- New: `/changes` with a feed, `/api/data/observations`, `/api/data/insights`, `/api/data/release-history`, sitemap, robots, `llms.txt` and citations.
+- `/spending` stays empty until a fully human-reviewed disclosure package is imported. The importer refuses drafts.
+- Insights are bound to one release and its manifest hash. A release without matching insights falls back to the earlier views; it never shows another release's analysis.
+
 ## 2026-12-24 release-driven public data refresh
 
 - GitHub PR #77 on `fix/release-driven-data-refresh` consumes the private release-presentation contract through the existing release service and Worker assets.

@@ -78,7 +78,13 @@ try {
     ["/data/coverage", ["Expected cells", "6.67%", "Denominator limits"]],
     ["/data/sources", ["source-manifest@34.0.0", "Official source"]],
     ["/data/revisions", ["No prior release, so no semantic delta"]],
-    ["/data/corrections", ["No public corrections in this first candidate"]]
+    ["/data/corrections", ["No public corrections in this first candidate"]],
+    ["/changes", ["No comparison for this release yet"]],
+    ["/spending", ["This comparison is not published yet"]],
+    ["/changes/feed.xml", ["AI Economy Ledger releases"]],
+    ["/sitemap.xml", ["https://aieconomyledger.com/market"]],
+    ["/robots.txt", ["Sitemap: https://aieconomyledger.com/sitemap.xml"]],
+    ["/llms.txt", ["They are not AI-only spending"]]
   ];
 
   for (const [route, expectedText] of routeChecks) {

@@ -49,7 +49,7 @@ test("production overview binds directly to the current public release", () => {
   assert.match(home, /currentReleaseId/);
   assert.match(home, /getReleaseRecords/);
   assert.match(home, /FiveLayerStack/);
-  assert.match(components, /\["\/", "\/ai-stack", "\/market", "\/companies", "\/data"\]/);
+  assert.match(components, /\["\/", "\/changes", "\/market", "\/companies", "\/ai-stack", "\/data"\]/);
   assert.match(components, /Data Explorer/);
   assert.doesNotMatch(home, /SampleDataWarning|FinancialChartCard|DataTable|\$— sample/);
   assert.match(overview, /Financial observations remain company-wide unless released evidence supports a narrower allocation/);

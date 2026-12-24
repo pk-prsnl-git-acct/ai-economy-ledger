@@ -2,7 +2,7 @@ import "server-only";
 
 import { getActivePresentation, readPresentationArtifact } from "@/src/server/data-releases/presentation";
 
-export type ProductMetric = { status: "available" | "unavailable" | "available_with_coverage"; value: string | null; percent?: number; reason?: string; anchorPeriodEnd?: string; method?: string };
+export type ProductMetric = { status: "available" | "unavailable" | "available_with_coverage"; value: string | null; percent?: number; reason?: string; anchorPeriodEnd?: string; method?: string; componentObservationIds?: string[] };
 export type ProductCompany = {
   entityKey: string; displayName: string; aliases: string[]; primaryLayer: string; primarySubLayer: string; secondaryRoles: string[];
   commonWindowAnchor: { periodEnd: string; reportingQuarter: string };

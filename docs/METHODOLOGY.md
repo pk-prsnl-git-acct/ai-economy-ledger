@@ -1,5 +1,10 @@
 # Methodology
 
+## Reviewed release insights
+
+See [Reviewed evidence-layer release](REVIEWED_ENHANCEMENTS.md) for method 1.1, the separately labelled latest-cycle/shared windows, validated historical reads, release-bound filtered exports and the strict human-review publication gate. Original published artifacts retain their exact historical wording and bytes.
+
+
 ## Analytical position
 
 AI Economy Ledger maintains an open, source-linked model with confidence scoring, circularity adjustments, and visible uncertainty. It does not claim complete global coverage or provide investment advice.
