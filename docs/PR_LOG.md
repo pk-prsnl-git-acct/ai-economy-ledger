@@ -1,5 +1,16 @@
 # Pull Request Log
 
+## 2026-12-24 release-driven public data refresh
+
+- GitHub PR #77 on `fix/release-driven-data-refresh` consumes the private release-presentation contract through the existing release service and Worker assets.
+- The reader verifies active release ID, immutable manifest and input hashes, analytics/index/payload digests, schema, pagination and size bounds. Cache keys include the release manifest and payload digest.
+- Exact presentation packages for Release 11 (1,908 observations) and Release 12 (1,944 observations) cover all 22 published companies. Later compatible releases obtain their package from the live analytics manifest without editing source-code hashes.
+- Overview, Trends, company profiles and Data Explorer use bounded presentation artifacts. `/events` shares the paginated Explorer route. Existing pinned APIs and downloads retain their contracts.
+- Comparison selections use the `companies` URL parameter. Annual chart years derive from the release data. Source tables show filing dates beside fiscal-period ends, and product status includes release dates.
+- Digital Realty's current approved revenue mapping ends at 2026-03-31. The existing common comparison methodology therefore remains at 2026-Q1, while newer company reports remain visible.
+- Verification covers full repository checks, same-build successor/rollback and integrity failure tests, Cloudflare build/preview, and exact-release desktop/mobile smoke. The production-mode local fixture also verifies the staged release CSV/JSON byte hashes and empty verified lane. Production deployment follows verified PR merge.
+
+
 ## PR33 public compatibility - Progressive trust decisions and UI
 
 - Status: merged

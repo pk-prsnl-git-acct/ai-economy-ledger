@@ -18,7 +18,7 @@ export default async function ObservationsPage({ searchParams }: { searchParams:
   const params = await searchParams;
   const page = Number.parseInt(params.page ?? "1", 10);
   const tranche4 = await getTranche4ProductionObservationPageIfActive(Number.isSafeInteger(page) ? page : 1, params.q ?? "");
-  if (tranche4) return <AppShell><HeroSection route={route} /><CandidateObservationExplorer result={tranche4.result} /></AppShell>;
+  if (tranche4) return <AppShell><HeroSection route={route} /><CandidateObservationExplorer result={tranche4.result} releaseId={tranche4.releaseId} /></AppShell>;
   let releaseId;
   let records;
   try {

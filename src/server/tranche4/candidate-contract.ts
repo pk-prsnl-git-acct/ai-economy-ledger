@@ -118,7 +118,7 @@ export type Tranche4Observation = {
   observationId: string;
   periodClass: "annual" | "quarter" | "ytd_interim";
   periodEnd: string;
-  source: { accession: string; form: string; lawfulSourceUrl: string; rightsState: string; sourceName: string };
+  source: { accession: string; filingDate?: string; form: string; lawfulSourceUrl: string; rightsState: string; sourceName: string };
   unit: string;
   value: string;
   freshnessState: string;

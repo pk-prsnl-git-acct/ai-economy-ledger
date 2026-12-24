@@ -26,7 +26,7 @@ export function TopNav({ admin = false }: { admin?: boolean }) {
 
   return (
     <header className="top-nav">
-      <Link className="brand" href={(admin ? "/admin" : "/") as Route}>
+      <Link className="brand" aria-label={admin ? "AI Economy Ledger admin" : "AI Economy Ledger"} href={(admin ? "/admin" : "/") as Route}>
         <span className="logo-mark" aria-hidden="true">AL</span>
         <span>AI Economy Ledger</span>
       </Link>
