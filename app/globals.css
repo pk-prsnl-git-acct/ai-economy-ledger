@@ -460,3 +460,5 @@ td .coverage-state + small { display: block; max-width: 280px; margin-top: 7px; 
 
 .home-release-details{padding:2rem 0;color:var(--pr-muted)}.home-release-details>summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-weight:600}.home-release-details>p a{color:var(--pr-ink);text-decoration:underline}
 .home-story,.home-concentration,.home-release-pulse,.home-release-details{width:min(1280px,calc(100% - 44px));margin-left:auto;margin-right:auto}.home-release-pulse{box-sizing:border-box}.home-story .pr-hero-actions{justify-content:flex-start;flex-wrap:wrap}.home-story-intro{min-width:0}.home-index details p{overflow-wrap:anywhere}.home-release-details .pr-cite{width:100%;box-sizing:border-box}
+
+.candidate-note code{overflow-wrap:anywhere;word-break:break-word;white-space:normal}.table-scroll:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}

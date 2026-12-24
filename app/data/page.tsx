@@ -4,7 +4,7 @@ import { AppShell, HeroSection } from "@/components/ledger";
 import { CandidateNotice, DataNavigation, DownloadLink, ReleaseUnavailablePanel } from "@/components/data-release";
 import { CandidateDataCenter } from "@/components/tranche4-candidate-preview";
 import { isProductionReleaseUnavailable } from "@/src/server/data-releases/production-transport";
-import { currentReleaseId, getReleaseManifest, getReleaseRecords, listReleases } from "@/src/server/data-releases/runtime";
+import { currentReleaseId, getReleaseManifest, listReleases } from "@/src/server/data-releases/runtime";
 import { getTranche4ProductionModelIfActive } from "@/src/server/tranche4/production-model";
 import { findPublicRoute } from "@/src/ui/site-map";
 import { routeMetadata } from "@/src/ui/metadata";
@@ -20,21 +20,15 @@ export default async function DataPage() {
 
   let releaseId;
   let manifest;
-  let latestResult;
-  let verifiedResult;
   let releases;
   try {
     releaseId = await currentReleaseId();
     manifest = await getReleaseManifest(releaseId);
-    latestResult = await getReleaseRecords(releaseId, "latest_source_attributed");
-    verifiedResult = await getReleaseRecords(releaseId, "verified");
     releases = await listReleases();
   } catch (error) {
     if (!isProductionReleaseUnavailable(error)) throw error;
     return <AppShell><HeroSection route={route} /><DataNavigation /><ReleaseUnavailablePanel surface="downloads" /></AppShell>;
   }
-  const latest = latestResult.records;
-  const verified = verifiedResult.records;
   const published = releases.find((release) => release.releaseId === releaseId)?.status === "published";
   const base = `/api/data/releases/${encodeURIComponent(releaseId)}`;
   return (
@@ -43,8 +37,8 @@ export default async function DataPage() {
       <CandidateNotice />
       <DataNavigation />
       <section className="release-metrics" aria-label="Release summary">
-        <article className="panel release-stat"><span>Latest source-attributed</span><strong>{latest.length}</strong><small>Includes {latest.filter((record) => record.reviewRequired).length} review-pending</small></article>
-        <article className="panel release-stat"><span>Verified lane</span><strong>{verified.length}</strong><small>Explicit private-engine decisions</small></article>
+        <article className="panel release-stat"><span>Latest source-attributed</span><strong>{manifest.laneCounts.latest_source_attributed ?? 0}</strong><small>Review states accompany every downloaded record</small></article>
+        <article className="panel release-stat"><span>Verified lane</span><strong>{manifest.laneCounts.verified ?? 0}</strong><small>Explicit private-engine decisions</small></article>
         <article className="panel release-stat"><span>Publication</span><strong>{published ? "Live" : "Off"}</strong><small>{published ? "Published release" : "Candidate only"}</small></article>
       </section>
       <section className="panel download-panel">

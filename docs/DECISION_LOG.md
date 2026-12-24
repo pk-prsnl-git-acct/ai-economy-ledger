@@ -1,5 +1,13 @@
 # Decision Log
 
+## 2026-12-25 production rollout and mobile closeout (PR #79)
+
+Public implementation PR #78 merged as `8ad29bbc35282b111e7a86c1a174aa0c9deaab58`; final-head and merged-main CI, 133 tests, Cloudflare build/scans and 26-page/10-API smoke passed. Its deployed Worker is `f237ca6d-e65f-4f58-972f-93b5a5589fc9`. Live exact-release checks passed for 24 page/artifact checks, current/historical export hashes, the method-1.2 insight root, redirects and release-conflict guards. The dataset remains Release 12: 1,944 observations / 22 companies / zero human-verified records.
+
+The wider live mobile audit identified two remaining data-page issues. PR #79 wraps the long API example and makes the coverage table keyboard-scrollable. It also pins the three ready-made insight CSV links to the displayed release. The initial rollout and this focused follow-up use the same required CI, merged-main build/preview and live-check gates; Cloudflare and GitHub remain authoritative for deployment/merge identity. The prior security-patched Worker above is retained for rollback.
+
+Next scope: await owner feedback and attributable human review of 43 curated amounts plus five absence assessments. No additional dataset promotion, infrastructure, schedule, source-policy or schema change is authorized by this closeout.
+
 ## 2026-12-25 visual narrative completion (PR #78)
 
 The homepage leads with an indexed visual comparison on one identical 19-company panel with matching fiscal endpoints: capital spending $776.9B, up 86.3%; revenue $2.532T, up 25.4%. A proportional stacked chart shows the top five companies account for 96.3% of that panel’s spending. Company links expose calculation inputs and official filings; expandable comparison details name every included/excluded company and both endpoints. The shared stack window is separately labelled 2026-Q1 across 22 companies, while the lead panel uses 2026-Q3. Raw release identifiers and citations remain expandable; internal bindings and export provenance remain exact.
@@ -198,3 +206,7 @@ Material decisions use stable identifiers and remain append-only. Reversals refe
 ## 2026-12-24 — Resolve rich presentation through the active immutable release
 
 Use the private analytics manifest as the trust root for presentation indexes on compatible future releases. Validate the release ID, release manifest, input hash, contract, payload digest and byte length before rendering. Keep bounded build-time packages for already-published Release 11 and the exact staged successor, indexed by their own immutable presentation digest. The public repository remains independently buildable. Production never uses the preview flag to select a release. Supported successor releases and rollback work through the same reader, while unsupported releases retain explicit fallback behavior and versioned downloads.
+
+The legacy/unavailable-presentation data-download fallback now reads lane counts from its pinned manifest instead of parsing the complete records files merely to count them. This preserves exact download links while bounding fallback work.
+
+The public methodology now explains paired panels, constant-panel trends, TTM formulas and primary-role company-wide grouping. Its earlier blanket claim that no comparisons or layer totals are calculated is superseded; AI-only market sizing and inferred allocations remain unsupported.

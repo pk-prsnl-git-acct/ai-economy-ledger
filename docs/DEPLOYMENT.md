@@ -1,5 +1,9 @@
 # Deployment
 
+## Current evidence-layer rollout — 2026-12-25
+
+PR #78 is merged and deployed from verified main `8ad29bbc35282b111e7a86c1a174aa0c9deaab58` as public Worker `f237ca6d-e65f-4f58-972f-93b5a5589fc9`. The dataset remains published Release 12. Earlier pre-publication readiness notes below describe their historical deployment stages. The focused mobile/accessibility follow-up is PR #79. See `REVIEWED_ENHANCEMENTS.md` for exact-release verification and current publication boundaries. No database migration is needed. Preserve the security-patched Worker above for rollback; the dataset and private compatible read service do not change for this follow-up.
+
 ## Current state
 
 The Cloudflare/OpenNext runtime is deployed to Worker `ai-economy-ledger` and `aieconomyledger.com/*` is routed to it through a Cloudflare zone Worker route. Production readiness is `degraded` only because no real snapshot has been published yet; this is the expected pre-launch state.
