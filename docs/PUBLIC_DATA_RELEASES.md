@@ -4,7 +4,7 @@
 
 Public PR #77 consumes the presentation package produced by private PR #104. The active validated release manifest and analytics manifest bind the presentation index, which names bounded summary, company, search and observation-page payloads by SHA-256 and byte length. Each envelope repeats the release, manifest, input-set and schema binding. Compatible successor releases use the same reader. Corrupt or mismatched advertised packages fail closed. Releases without an advertised compatible package use an exact bundled package when available, or the existing explicit fallback.
 
-`node scripts/data/import-release-presentation.mjs <release-bundle-directory>` verifies the package and imports its content-addressed assets. The public build needs only the reviewed public artifacts committed in this repository. Release 11 and staged Release 12 have packages for 22 companies. Original Candidate 8 presentation assets and historical release identifiers retain their bytes.
+`node scripts/data/import-release-presentation.mjs <release-bundle-directory>` verifies the package and imports its content-addressed assets. The public build needs only the reviewed public artifacts committed in this repository. Release 11 and Release 12 have packages for 22 companies. Original Candidate 8 presentation assets and historical release identifiers retain their bytes.
 
 Explorer routes render at most 50 rows. Comparison selections use the `companies` URL parameter. Filing dates, fiscal-period ends and release dates have separate labels. The Data page links to existing versioned CSV/JSON downloads and shows one working API example. The shared comparison endpoint follows eligible observations in the release, including explicit mapping limitations.
 
